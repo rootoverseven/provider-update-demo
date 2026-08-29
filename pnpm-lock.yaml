@@ -228,7 +228,7 @@ packages:
       better-sqlite3:
         optional: true
       drizzle-kit:
-        optional: true
+        optional: trueonal: true
       drizzle-orm:
         optional: true
       mongodb:
