@@ -6,6 +6,7 @@ import { checkoutSessionDouble } from "./support/stripe.ts";
 
 test("analytics reads the checkout conversion rate from the observed response", () => {
   const session = checkoutSessionDouble("0.9243");
+  const rate = analyticsConversionRate(session);
 
-  assert.equal(analyticsConversionRate(session), "0.9243");
+  assert.equal(rate?.toString(), "0.9243");
 });

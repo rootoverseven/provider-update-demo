@@ -6,6 +6,7 @@ import { checkoutSessionDouble } from "./support/stripe.ts";
 
 test("billing reads the checkout settlement rate without claiming payment completion", () => {
   const session = checkoutSessionDouble("1.0835");
+  const rate = checkoutSettlementRate(session);
 
-  assert.equal(checkoutSettlementRate(session), "1.0835");
+  assert.equal(rate?.toString(), "1.0835");
 });
