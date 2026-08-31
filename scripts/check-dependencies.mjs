@@ -48,9 +48,11 @@ const stripeRequirement = manifest.dependencies.stripe;
 const stripeVersion = installed.dependencies.stripe.version;
 if (stripeRequirement === "^20.3.0") {
   assert.equal(stripeVersion, "20.4.1");
-} else {
-  assert.equal(stripeRequirement, ">=21.0.1 <22.0.0");
+} else if (stripeRequirement === ">=21.0.1 <22.0.0") {
   assert.match(stripeVersion, /^21\.(?:0\.(?:[1-9][0-9]*)|(?:[1-9][0-9]*)\.[0-9]+)(?:-|$)/u);
+} else {
+  assert.equal(stripeRequirement, "^22.6.0");
+  assert.equal(stripeVersion, "22.6.0");
 }
 
 process.stdout.write("Dependency manifest, lockfile, install, and toolchain agree.\n");
